@@ -231,7 +231,7 @@ function sync() {
   if (!view.playing) { if (state === 1 || state === 3) player.pauseVideo(); return }
   if (state === 2 || state === 5) return player.playVideo()
   if (state === -1 && now - sought > 4000) {  // some browsers want the click on the video itself
-    say(t.tap)
+    say(t.tap, video)
     return player.playVideo()
   }
   if (state === 1 && now - sought > 8000 && Math.abs(player.getCurrentTime() * 1000 - pos) > 1200 && pos < player.getDuration() * 1000 - 1500) {
