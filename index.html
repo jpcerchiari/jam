@@ -15,12 +15,12 @@
   <section id="door">
     <h1 data-t="title"></h1>
     <p data-t="about"></p>
-    <form id="enter">
+    <form id="enter" hidden>
       <label for="name" data-t="name"></label>
       <input id="name" maxlength="40" autocomplete="nickname" required>
       <button class="main" data-t="join"></button>
     </form>
-    <p id="status" role="status"></p>
+    <p id="status" role="status">Loading… / Carregando…</p>
     <p class="fine" data-t="privacy"></p>
   </section>
 
@@ -51,6 +51,6 @@
   </section>
   <p id="toast" role="status"></p>
 </main>
-<script type="module" src="guest.js"></script>
+<script type="module" src="boot.js"></script>
 </body>
 </html>

@@ -41,7 +41,8 @@ history.replaceState(null, '', location.pathname)
 addEventListener('hashchange', () => location.reload())
 const invite = parseInvite(address)
 $('name').value = store.get('name')
-if (!invite) { $('enter').hidden = true; $('status').textContent = t.bad }
+$('enter').hidden = !invite
+$('status').textContent = invite ? '' : t.bad
 
 // Everything from the host is checked before use; text only ever goes to textContent.
 const word = v => (typeof v === 'string' ? v : '').slice(0, 300)
