@@ -8,7 +8,7 @@ const WORDS = {
     slow: 'Still no connection. The host’s Jam must be open, and some networks block direct connections.',
     lost: 'The host lost connection. Waiting for them to return…', ended: 'The Jam has ended.', removed: 'The host did not let you in, or removed you.',
     full: 'This Jam is full.', failed: 'The connection could not start in this browser.', listen: 'Listen here', silent: 'Stop listening here',
-    nomatch: 'This song was not found on YouTube.', refused: 'YouTube does not allow this song here.', open: 'Open it in YouTube Music',
+    tap: 'Press play on the video to start the sound.', nomatch: 'This song was not found on YouTube.', refused: 'YouTube does not allow this song here.', open: 'Open it in YouTube Music',
     hint: 'Search for a song', search: 'Search', none: 'Nothing found', added: 'Added to the queue', people: 'In the Jam', host: 'Host', you: 'You', web: 'In the browser',
     leave: 'Leave the Jam', nothing: 'Nothing playing', add: 'Add to the queue', remove: 'Remove from the queue', previous: 'Previous', next: 'Next', play: 'Play', pause: 'Pause', seek: 'Position',
     queue: n => n === 1 ? '1 song up next' : n + ' songs up next', denied: 'The host has not allowed that', ad: 'An ad is playing for the host. Try again when it ends.', no: 'That did not work' },
@@ -18,7 +18,7 @@ const WORDS = {
     slow: 'Ainda sem conexão. O anfitrião precisa estar com o Jam aberto, e algumas redes bloqueiam conexões diretas.',
     lost: 'O anfitrião perdeu a conexão. Esperando ele voltar…', ended: 'O Jam acabou.', removed: 'O anfitrião não deixou você entrar, ou removeu você.',
     full: 'Este Jam está cheio.', failed: 'Não foi possível iniciar a conexão neste navegador.', listen: 'Ouvir aqui', silent: 'Parar de ouvir aqui',
-    nomatch: 'Esta música não foi encontrada no YouTube.', refused: 'O YouTube não permite tocar esta música aqui.', open: 'Abrir no YouTube Music',
+    tap: 'Aperte o play no vídeo para o som começar.', nomatch: 'Esta música não foi encontrada no YouTube.', refused: 'O YouTube não permite tocar esta música aqui.', open: 'Abrir no YouTube Music',
     hint: 'Buscar uma música', search: 'Buscar', none: 'Nada encontrado', added: 'Adicionada à fila', people: 'No Jam', host: 'Anfitrião', you: 'Você', web: 'Pelo navegador',
     leave: 'Sair do Jam', nothing: 'Nada tocando', add: 'Adicionar à fila', remove: 'Tirar da fila', previous: 'Anterior', next: 'Próxima', play: 'Tocar', pause: 'Pausar', seek: 'Posição',
     queue: n => n === 1 ? '1 música a seguir' : n + ' músicas a seguir', denied: 'O anfitrião não liberou isso', ad: 'Está tocando um anúncio para o anfitrião. Tente de novo quando acabar.', no: 'Não deu certo' },
@@ -230,6 +230,10 @@ function sync() {
   }
   if (!view.playing) { if (state === 1 || state === 3) player.pauseVideo(); return }
   if (state === 2 || state === 5) return player.playVideo()
+  if (state === -1 && now - sought > 4000) {  // some browsers want the click on the video itself
+    say(t.tap)
+    return player.playVideo()
+  }
   if (state === 1 && now - sought > 8000 && Math.abs(player.getCurrentTime() * 1000 - pos) > 1200 && pos < player.getDuration() * 1000 - 1500) {
     sought = now
     player.seekTo(pos / 1000 + 0.3, true)
