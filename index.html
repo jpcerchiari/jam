@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' https://www.youtube.com; frame-src https://www.youtube.com; connect-src wss:; img-src data: https://i.scdn.co https://*.spotifycdn.com https://*.googleusercontent.com https://i.ytimg.com">
+<title>Jam</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e8b04a'/%3E%3Cpath d='M9 18v-4M14 22V10M19 19v-6M24 17v-2' stroke='%23191420' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="guest.css">
+</head>
+<body>
+<main>
+  <section id="door">
+    <h1 data-t="title"></h1>
+    <p data-t="about"></p>
+    <form id="enter">
+      <label for="name" data-t="name"></label>
+      <input id="name" maxlength="40" autocomplete="nickname" required>
+      <button class="main" data-t="join"></button>
+    </form>
+    <p id="status" role="status"></p>
+    <p class="fine" data-t="privacy"></p>
+  </section>
+
+  <section id="room" hidden>
+    <p id="lost" class="note" hidden data-t="lost"></p>
+    <div id="now">
+      <img id="cover" alt="" hidden>
+      <div id="words"><h1 id="title"></h1><p id="artist"></p></div>
+    </div>
+    <div id="progress"><input id="seek" type="range" min="0" max="1" step="1000"><div><span id="elapsed"></span><span id="length"></span></div></div>
+    <div id="controls">
+      <button id="previous"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+      <button id="toggle" class="main"><svg viewBox="0 0 24 24"><path id="shape" d="M7 4v16l13-8z"/></svg></button>
+      <button id="next"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+    </div>
+    <div id="sound">
+      <button id="listen" data-t="listen"></button>
+      <div id="player" hidden><div id="video"></div></div>
+      <p id="heard" class="note" role="status" hidden></p>
+    </div>
+    <form id="find"><input id="query" type="search" maxlength="120" enterkeyhint="search"><button data-t="search"></button></form>
+    <ul id="results"></ul>
+    <h2 id="count"></h2>
+    <ul id="queue"></ul>
+    <h2 data-t="people"></h2>
+    <ul id="people"></ul>
+    <button id="leave" data-t="leave"></button>
+  </section>
+  <p id="toast" role="status"></p>
+</main>
+<script type="module" src="guest.js"></script>
+</body>
+</html>
